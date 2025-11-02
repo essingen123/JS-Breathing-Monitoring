@@ -19,6 +19,10 @@ window.onload = function (){
 
 function startFunction(){
 	breathingAlgorithm.run();
+	if (window.breathingGame && typeof window.breathingGame.startGame === 'function') {
+		window.breathingGame.startGame();
+		window.breathingGame.gameLoop(); // Start the game's animation loop
+	}
 	displayValuse();
 }
 
@@ -31,6 +35,9 @@ var breathingEvents = {
 			whichEvent : '',
 			
 			fireOffEvent : function(){
+				if (window.breathingGame && typeof window.breathingGame.setExhaling === 'function') {
+					window.breathingGame.setExhaling(false);
+				}
 				document.getElementById('scrollStatus').innerHTML = "<span style='color:red'>..... No Exhelation</span>";
 				document.getElementById('scrollStatus_2').innerHTML = "<span style='color:red'>..... false</span>";
 				ctx_main.fillStyle = "red";
@@ -41,6 +48,9 @@ var breathingEvents = {
 			},
 			
 			fireOnEvent : function(){
+				if (window.breathingGame && typeof window.breathingGame.setExhaling === 'function') {
+					window.breathingGame.setExhaling(true);
+				}
 				document.getElementById('scrollStatus').innerHTML = "<span style='color:blue'>.....  Exhelation detected</span>";
 				document.getElementById('scrollStatus_2').innerHTML = "<span style='color:blue'>..... true</span>";
 				ctx_main.fillStyle = "green";

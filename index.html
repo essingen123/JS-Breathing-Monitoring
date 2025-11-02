@@ -13,6 +13,7 @@
 	<script type="text/javascript" src="js/algorithm.js"></script>
 	<script type="text/javascript" src="js/parameters.js"></script>
 	<script type="text/javascript" src="js/addOns.js"></script>
+	<script type="text/javascript" src="js/breathingGame.js"></script>
 	
 </head>
 
@@ -37,7 +38,7 @@
 	<div id="main">
 		<div class="content">
 			<div class="startstop">
-				<input type="button" value="Start" onClick="startFunction()">
+				<input type="button" value="Start Exercise" onClick="startFunction()">
 				<input type="button" value="Stop" onClick="stopFunction()">
 				<!--<h3>Audio center</h3>
 				<audio controls loop>
@@ -55,9 +56,15 @@
 					
 			</div>	
 			
+			<div id="breathingGameContainer">
+				<h2>Breathing Game: Breathe to Rise!</h2>
+				<canvas id="gameCanvas" width="800" height="400" style="border:1px solid #000;"></canvas>
+				<p id="gameInstructions">Exhale to make the shape rise. Inhale or pause to let it fall. Press 'S' to Start/Restart.</p>
+			</div>
+
 			<!--Explanation-->
-			<div class="explanation clearfix" style="height:80px;"><h1>Algorithm explanation</h1></div>
-			<div class="explanation clearfix">
+			<div class="explanation clearfix" style="height:80px; display:none;"><h1>Algorithm explanation</h1></div>
+			<div class="explanation clearfix" style="display:none;">
 			
 				<div class="node node-add">
 					<p>Source microphone input</p>
@@ -85,7 +92,7 @@
 				</div>
 			</div>
 			
-			<div class="explanation clearfix">
+			<div class="explanation clearfix" style="display:none;">
 				<div class="node_event">
 					<h1>On event conditions</h1>
 					<h2>Fast:</h2>
@@ -108,12 +115,12 @@
 				</div>
 			</div>
 			
-			<div class="explanation clearfix">
+			<div class="explanation clearfix" style="display:none;">
 				<img src="images/expl_1.png">
 			</div>
 			
 			<!--Parameters-->
-			<div class="parameters">	
+			<div class="parameters" style="display:none;">
 				<h1 class="paramChange_title">Parameters</h1>
 				<div id="checkClick" class="param_hide">
 					<div class="enter-param enter-param-left">
@@ -169,7 +176,7 @@
 					
 				</div>	-->
 				
-				<div class="parametersBar clearfix">
+			<div class="parametersBar clearfix" style="display:none;">
 					<div class="showParam"><h3>Power:<span id="par_1">Empty</span></h3></div>
 					<div class="showParam"><h3>Noise level:<span id="par_2">Empty</span></h3></div>
 					<div class="showParam"><h3>TOF: <span id="par_3">Empty</span></h3></div>
@@ -181,7 +188,7 @@
 				</div>
 			</div>
 			
-			<div class="graph">
+			<div class="graph" style="display:none;">
 				<h2>Real time microphone Frequency & Time domain</h2> 
 				
 				<div class="canvas_group_1 clearfix">
@@ -202,14 +209,14 @@
 			</div>
 			
 			<!-- For text output-->
-			<div class="arrayDiv">
+			<div class="arrayDiv" style="display:none;">
 				<input type="button" value="Start" id="showFft" onClick="displayData.startTextb('true')">
 				<input type="button" value="Stop" id="showFft" onClick="displayData.stopTextb()">
 				<input type="button" value="Clear all" id="clear" onClick="displayData.clearTb()">
 				<p style="float:right; font-size:20px;">Copy all data into Excel or Spreadsheet go to Data > text to columns and separate by | character</p>
 			</div>	
 			
-			<textarea id="textbox" rows="25" cols="187" style="text-align:left"></textarea>	
+			<textarea id="textbox" rows="25" cols="187" style="text-align:left; display:none;"></textarea>
 		</div>
 	</div>
 	

@@ -194,9 +194,9 @@ var breathingAlgorithm = {
 				}
 				/*DELETE - THIS IS JUST FOR MONITORING*/
 				//Call graphy into action
-				graph.drawFrequencySum();
-				displayData.startTextb();
-				displayValuse();
+				// graph.drawFrequencySum();
+				// displayData.startTextb();
+				// displayValuse();
 			}
 			
 			// Now connect the nodes together

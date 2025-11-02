@@ -48,7 +48,7 @@ header .main-title img{
 .content{
 	width:1335px;
 	background:transparent;
-	margin:0px auto; in addOns.js
+	margin:0px auto; /*in addOns.js*/
 	//margin-top:30px;
 	
 }
@@ -465,4 +465,21 @@ html[xmlns] .clearfix {
     height: 1%;
 }
 
+/* Breathing Game Styles */
+#breathingGameContainer {
+    width: 100%;
+    text-align: center; /* Center the canvas and instructions */
+    padding: 20px 0;
+    margin-top: 20px; /* Add some space above the game container */
+}
 
+#gameCanvas {
+    display: inline-block; /* Allows centering with text-align on parent */
+    background-color: #f0f0f0; /* Light grey background for the game canvas */
+    margin-bottom: 10px; /* Space between canvas and instructions */
+}
+
+#gameInstructions {
+    font-size: 1.2em;
+    color: #333; /* Darker text for better readability */
+}
